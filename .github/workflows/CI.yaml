@@ -51,3 +51,14 @@ jobs:
               with:
                   dockerfile: Dockerfile
                   config: ./.hadolint.yaml
+            - name: Validate Docker Compose configuration
+              run: |
+                  cp .env.example .env
+                  cp .env.postgres.example .env.postgres
+                  cp .env.rustfs.example .env.rustfs
+                  docker compose \
+                      -f docker-compose.api.yaml \
+                      -f docker-compose.database.yaml \
+                      -f docker-compose.cache.yaml \
+                      -f docker-compose.storage.yaml \
+                      config --quiet
