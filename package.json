@@ -1,0 +1,58 @@
+{
+    "name": "@enershift/backend",
+    "version": "0.0.0",
+    "private": true,
+    "description": "Aplikacja serwerowa dla projektu na konkurs HackHeroes.",
+    "type": "module",
+    "scripts": {
+        "lefthook": "lefthook install",
+        "commitlint": "commitlint",
+        "format": "oxfmt --write .",
+        "format:check": "oxfmt --check .",
+        "lint": "oxlint --no-error-on-unmatched-pattern .",
+        "lint:fix": "oxlint --fix --no-error-on-unmatched-pattern .",
+        "lint:staged": "lint-staged",
+        "typecheck": "tsc --project tsconfig.json && tsc --project tsconfig.test.json",
+        "test": "bun test --pass-with-no-tests",
+        "test:init": "bun ./tests/TestEnvironment.ts",
+        "dev": "bun ./src/Main.ts",
+        "build": "bun build ./src/Main.ts --target=bun --minify --outfile=./dist/Main.js",
+        "start": "bun ./dist/Main.js"
+    },
+    "devDependencies": {
+        "@commitlint/cli": "^21.3.0",
+        "@commitlint/config-conventional": "^21.3.0",
+        "@types/bun": "^1.4.0",
+        "@types/express": "^5",
+        "lefthook": "^2.3.3",
+        "lint-staged": "^17.4.1",
+        "oxfmt": "^0.84.0",
+        "oxlint": "^1.98.0",
+        "typescript": "^7.1.2"
+    },
+    "lint-staged": {
+        "**/*.{ts,tsx,mts,cts}": [
+            "oxlint --fix",
+            "oxfmt --write"
+        ],
+        "**/*.{json,jsonc,json5,md,yml,yaml,css,toml}": [
+            "oxfmt --write --no-error-on-unmatched-pattern"
+        ]
+    },
+    "commitlint": {
+        "extends": [
+            "@commitlint/config-conventional"
+        ]
+    },
+    "engines": {
+        "node": ">=22.22.1"
+    },
+    "packageManager": "bun@1.4.0",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/olek-heroes/backend.git"
+    },
+    "dependencies": {
+        "express": "^5"
+    }
+}
