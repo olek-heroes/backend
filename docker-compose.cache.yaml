@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/compose-spec/compose-go/master/schema/compose-spec.json
+# Uruchamia lokalny cache DragonflyDB.
+---
+name: enershift-backend-local
+services:
+    dragonfly:
+        image: docker.dragonflydb.io/dragonflydb/dragonfly:v2.2.1
+        command: ["--cache_mode=true", "--dbfilename="]
+        environment:
+            HEALTHCHECK_PORT: "6379"
+        healthcheck:
+            test: ["CMD", "/usr/local/bin/healthcheck.sh"]
+            interval: 5s
+            timeout: 3s
+            retries: 12
+        ulimits:
+            memlock: -1
+        networks:
+            - backend_private
