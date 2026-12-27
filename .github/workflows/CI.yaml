@@ -46,3 +46,8 @@ jobs:
               run: bun run test
             - name: Build the project
               run: bun run build
+            - name: Lint the Dockerfile
+              uses: hadolint/hadolint-action@v3.1.0
+              with:
+                  dockerfile: Dockerfile
+                  config: ./.hadolint.yaml
